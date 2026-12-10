@@ -30,7 +30,9 @@ public interface OohQueryMapper {
     // oohId로 태그 id 목록 조회
     List<Long> selectTagIdsByOohId(@Param("oohId") Long oohId);
 
-    OohQuerySelectDTO selectOohRecordByOohId(Long oohId);
+    OohQuerySelectDTO selectOohRecordByOohId(@Param("oohId") Long oohId,
+        @Param("loginUserId") Long loginUserId);
 
-    List<OohMemIdDTO> selectOohRecordByMemId(@Param("id") Long id);
+    List<OohMemIdDTO> selectOohRecordByMemId(@Param("id") Long id,
+        @Param("loginUserId") Long loginUserId);
 }

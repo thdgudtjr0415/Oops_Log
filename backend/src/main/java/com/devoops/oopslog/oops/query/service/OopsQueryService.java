@@ -30,13 +30,13 @@ public class OopsQueryService {
         return oopsQueryMapper.selectOopsCount(title, name, content, loginUserId);
     }
 
-    public OopsQuerySelectDTO selectOopsById(Long oopsId) {
-        OopsQuerySelectDTO oopsRecord = oopsQueryMapper.selectOopsRecordByOopsId(oopsId);
+    public OopsQuerySelectDTO selectOopsById(Long oopsId, Long loginUserId) {
+        OopsQuerySelectDTO oopsRecord = oopsQueryMapper.selectOopsRecordByOopsId(oopsId, loginUserId);
 
         return oopsRecord;
     }
 
-    public List<OopsMemById> selectOopsRecordByMemId(Long id) {
-        return oopsQueryMapper.selectOopsRecordByMemId(id);
+    public List<OopsMemById> selectOopsRecordByMemId(Long id, Long loginUserId) {
+        return oopsQueryMapper.selectOopsRecordByMemId(id, loginUserId);
     }
 }

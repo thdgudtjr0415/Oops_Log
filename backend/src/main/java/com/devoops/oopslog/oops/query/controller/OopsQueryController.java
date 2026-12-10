@@ -57,8 +57,10 @@ public class OopsQueryController {
     }
 
     @GetMapping("/{oops_id}")
-    public ResponseEntity<OopsQuerySelectDTO> selectOopsRecordById(@PathVariable Long oops_id) {
-        OopsQuerySelectDTO oopsRecord = oopsQueryService.selectOopsById(oops_id);
+    public ResponseEntity<OopsQuerySelectDTO> selectOopsRecordById(@PathVariable Long oops_id,
+            @AuthenticationPrincipal UserImpl user) {
+        Long loginUserId = (user != null) ? user.getId() : null;
+        OopsQuerySelectDTO oopsRecord = oopsQueryService.selectOopsById(oops_id, loginUserId);
 
         return ResponseEntity.ok().body(oopsRecord);
     }
@@ -66,17 +68,20 @@ public class OopsQueryController {
     @GetMapping("/{oopsId}/detail")
     public ResponseEntity<OopsDetailDTO> getDetail(
             @PathVariable Long oopsId,
-            @RequestParam(defaultValue = "10") int commentLimit
-            /*, @AuthenticationPrincipal JwtUser me */) {
+            @RequestParam(defaultValue = "10") int commentLimit,
+            @AuthenticationPrincipal UserImpl user) {
+        Long loginUserId = (user != null) ? user.getId() : null;
 
-        OopsDetailDTO dto = oopsDetailService.getDetail(oopsId, commentLimit /*, me != null ? me.getId() : null*/);
+        OopsDetailDTO dto = oopsDetailService.getDetail(oopsId, commentLimit, loginUserId);
         if (dto == null) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(dto);
     }
 
     @GetMapping("/{id}/mypage")
-    public ResponseEntity<List<OopsMemById>> selectOopsMemById(@PathVariable Long id) {
-        List<OopsMemById> result = oopsQueryService.selectOopsRecordByMemId(id);
+    public ResponseEntity<List<OopsMemById>> selectOopsMemById(@PathVariable Long id,
+            @AuthenticationPrincipal UserImpl user) {
+        Long loginUserId = (user != null) ? user.getId() : null;
+        List<OopsMemById> result = oopsQueryService.selectOopsRecordByMemId(id, loginUserId);
         return ResponseEntity.ok().body(result);
     }
 

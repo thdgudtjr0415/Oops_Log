@@ -32,13 +32,13 @@ public class OohQueryService {
     }
 
 
-    public OohQuerySelectDTO selectOohById(Long oohId) {
-        OohQuerySelectDTO oohRecord = oohQueryMapper.selectOohRecordByOohId(oohId);
+    public OohQuerySelectDTO selectOohById(Long oohId, Long loginUserId) {
+        OohQuerySelectDTO oohRecord = oohQueryMapper.selectOohRecordByOohId(oohId, loginUserId);
 
         return oohRecord;
     }
 
-    public List<OohMemIdDTO> selectOohRecordByMemId(Long id){
-        return oohQueryMapper.selectOohRecordByMemId(id);
+    public List<OohMemIdDTO> selectOohRecordByMemId(Long id, Long loginUserId) {
+        return oohQueryMapper.selectOohRecordByMemId(id, loginUserId);
     }
 }

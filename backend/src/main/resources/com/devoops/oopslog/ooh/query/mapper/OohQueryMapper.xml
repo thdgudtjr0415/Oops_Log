@@ -94,7 +94,7 @@
         <result property="user_id" column="USER_ID"/>
         <result property="user_name" column="NAME"/>
     </resultMap>
-    <select id="selectOohRecordByOohId" resultMap="getOohMap" parameterType="long">
+    <select id="selectOohRecordByOohId" resultMap="getOohMap">
         SELECT
                A.ID
              , A.IS_PRIVATE
@@ -110,6 +110,7 @@
           JOIN member B ON A.USER_ID = B.ID
          WHERE A.ID = #{oohId}
            AND A.IS_DELETED = 'N'
+          AND (A.IS_PRIVATE = 'N' OR A.USER_ID = #{loginUserId})
     </select>
     <select id="selectOohRecordByMemId" resultType="com.devoops.oopslog.ooh.query.dto.OohMemIdDTO">
         SELECT
@@ -119,5 +120,6 @@
         FROM ooh_record A
         JOIN member B ON A.user_id = B.id
         WHERE B.id = #{id}
+          AND (A.IS_PRIVATE = 'N' OR A.USER_ID = #{loginUserId})
     </select>
 </mapper>

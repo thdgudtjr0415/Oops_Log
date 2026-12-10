@@ -32,6 +32,7 @@
         JOIN member M ON M.ID = A.USER_ID
         WHERE A.ID = #{oohId}
         AND A.IS_DELETED = 'N'
+        AND (A.IS_PRIVATE = 'N' OR A.USER_ID = #{loginUserId})
         LIMIT 1
     </select>
 

@@ -94,7 +94,7 @@
         <result property="user_id" column="USER_ID"/>
         <result property="user_name" column="NAME"/>
     </resultMap>
-    <select id="selectOopsRecordByOopsId" resultMap="getOopsMap" parameterType="long">
+    <select id="selectOopsRecordByOopsId" resultMap="getOopsMap">
         SELECT
             A.ID
              , A.IS_PRIVATE
@@ -109,6 +109,7 @@
         FROM oops_record A
                  JOIN member B ON A.USER_ID = B.ID
         WHERE A.ID = #{oopsId}
+          AND (A.IS_PRIVATE = 'N' OR A.USER_ID = #{loginUserId})
     </select>
     <select id="selectOopsRecordByMemId" resultType="com.devoops.oopslog.oops.query.dto.OopsMemById">
         SELECT
@@ -118,5 +119,6 @@
         FROM oops_record A
                  JOIN member B ON A.user_id = B.id
         WHERE B.id = #{id}
+          AND (A.IS_PRIVATE = 'N' OR A.USER_ID = #{loginUserId})
     </select>
 </mapper>

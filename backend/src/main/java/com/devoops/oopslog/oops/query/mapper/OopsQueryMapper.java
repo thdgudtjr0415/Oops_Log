@@ -30,7 +30,9 @@ public interface OopsQueryMapper {
     //  oopsId로 태그 id 목록 조회
     List<Long> selectTagIdsByOopsId(@Param("oopsId") Long oopsId);
 
-    OopsQuerySelectDTO selectOopsRecordByOopsId(Long oopsId);
+    OopsQuerySelectDTO selectOopsRecordByOopsId(@Param("oopsId") Long oopsId,
+        @Param("loginUserId") Long loginUserId);
 
-    List<OopsMemById> selectOopsRecordByMemId(@Param("id") Long id);
+    List<OopsMemById> selectOopsRecordByMemId(@Param("id") Long id,
+        @Param("loginUserId") Long loginUserId);
 }

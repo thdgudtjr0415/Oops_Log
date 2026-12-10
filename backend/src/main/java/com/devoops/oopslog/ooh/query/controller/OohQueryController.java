@@ -57,8 +57,10 @@ public class OohQueryController {
     }
 
     @GetMapping("/{ooh_id}")
-    public ResponseEntity<OohQuerySelectDTO> selectOohRecordById(@PathVariable Long ooh_id) {
-        OohQuerySelectDTO oohRecord = oohQueryService.selectOohById(ooh_id);
+    public ResponseEntity<OohQuerySelectDTO> selectOohRecordById(@PathVariable Long ooh_id,
+            @AuthenticationPrincipal UserImpl user) {
+        Long loginUserId = (user != null) ? user.getId() : null;
+        OohQuerySelectDTO oohRecord = oohQueryService.selectOohById(ooh_id, loginUserId);
 
         return ResponseEntity.ok().body(oohRecord);
     }
@@ -66,19 +68,22 @@ public class OohQueryController {
     @GetMapping("/{oohId}/detail")
     public ResponseEntity<OohDetailDTO> getDetail(
             @PathVariable Long oohId,
-            @RequestParam(defaultValue = "10") int commentLimit
-            /*, @AuthenticationPrincipal JwtUser me */) {
+            @RequestParam(defaultValue = "10") int commentLimit,
+            @AuthenticationPrincipal UserImpl user) {
+        Long loginUserId = (user != null) ? user.getId() : null;
 
-        OohDetailDTO dto = oohDetailService.getDetail(oohId, commentLimit /*, me != null ? me.getId() : null*/);
+        OohDetailDTO dto = oohDetailService.getDetail(oohId, commentLimit, loginUserId);
         if (dto == null) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(dto);
     }
 
     @GetMapping("/{id}/mypage")
     public ResponseEntity<List<OohMemIdDTO>> getOohDetailByMemId(
-            @PathVariable Long id
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserImpl user
     ) {
-        List<OohMemIdDTO> result = oohQueryService.selectOohRecordByMemId(id);
+        Long loginUserId = (user != null) ? user.getId() : null;
+        List<OohMemIdDTO> result = oohQueryService.selectOohRecordByMemId(id, loginUserId);
         return ResponseEntity.ok(result);
     }
 
