@@ -9,8 +9,6 @@
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue_3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)
 
-<img src="./image/banner.png" width="900" alt="Oops_Log">
-
 </div>
 
 <br>
