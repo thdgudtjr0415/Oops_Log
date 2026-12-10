@@ -3,6 +3,18 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.devoops.oopslog.ooh.query.mapper.OohDetailMapper">
 
+    <!-- 볼 수 있는 기록: 공개 글이거나, 내 글이거나, 내가 관리자인 경우 -->
+    <!-- 컴포넌트 처럼 자주 쓰이는 sql 따로 관리하기 -->
+    <sql id="visibleRecord">
+            AND (A.IS_PRIVATE = 'N'                   <!-- 퍼블릭 글인가?-->
+            OR A.USER_ID = #{loginUserId}             <!-- 본인이 쓴 글인가?-->
+            OR EXISTS (SELECT 1                      <!-- 1 쓰는 이유는 있는지만 확인하려고-->
+                        FROM user_auth UA     <!-- 혹은 관리자인가?-->
+                        WHERE UA.user_id = #{loginUserId}
+                        AND UA.auth_id = 1))  <!-- 1 = ROLE_ADMIN -->
+    </sql>
+
+
     <resultMap id="OohDetailMap" type="com.devoops.oopslog.ooh.query.dto.OohDetailDTO">
         <id    property="id"         column="id"/>
         <result property="isPrivate" column="is_private"/>
@@ -32,7 +44,7 @@
         JOIN member M ON M.ID = A.USER_ID
         WHERE A.ID = #{oohId}
         AND A.IS_DELETED = 'N'
-        AND (A.IS_PRIVATE = 'N' OR A.USER_ID = #{loginUserId})
+        <include refid="visibleRecord"/>
         LIMIT 1
     </select>
 

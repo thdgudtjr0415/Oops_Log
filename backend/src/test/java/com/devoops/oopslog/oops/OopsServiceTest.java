@@ -55,6 +55,19 @@ public class OopsServiceTest {
         assertThat(privateRecords).allMatch(record -> record.getOopsUserId().equals(loginUserId));
     }
 
+    @DisplayName("관리자는 다른 사람의 비공개 글도 볼 수 있다")
+    @Test
+    void adminSeesOthersPrivateRecords() {
+        Long adminId = 1L; // 더미 데이터의 관리자 (admin_oops)
+
+        // 관리자 번호로 목록 조회 (null 3개 = 제목, 내용, 작성자 검색 안 함 / 1페이지, 100개)
+        List<OopsQueryDTO> list = oopsQueryService.selectOopsList(null, null, null, 1, 100, adminId);
+
+        // 목록의 글(record) 중에 "비공개(Y)이면서 남이 쓴 글"이 하나라도 있으면 통과
+        assertThat(list).anyMatch(record ->
+                record.getOopsIsPrivate().equals("Y") && !record.getOopsUserId().equals(adminId));
+    }
+
     @DisplayName("Oops기록 작성 테스트")
     @Test
     void OopsInsertServiceTest() {

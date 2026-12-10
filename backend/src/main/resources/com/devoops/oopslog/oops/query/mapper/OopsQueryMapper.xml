@@ -3,6 +3,18 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.devoops.oopslog.oops.query.mapper.OopsQueryMapper">
+
+    <!-- 볼 수 있는 기록: 공개 글이거나, 내 글이거나, 내가 관리자인 경우 -->
+    <!-- 컴포넌트 처럼 자주 쓰이는 sql 따로 관리하기 -->
+    <sql id="visibleRecord">
+            AND (A.IS_PRIVATE = 'N'                   <!-- 퍼블릭 글인가?-->
+            OR A.USER_ID = #{loginUserId}             <!-- 본인이 쓴 글인가?-->
+            OR EXISTS (SELECT 1                      <!-- 1 쓰는 이유는 있는지만 확인하려고-->
+                        FROM user_auth UA     <!-- 혹은 관리자인가?-->
+                        WHERE UA.user_id = #{loginUserId}
+                        AND UA.auth_id = 1))  <!-- 1 = ROLE_ADMIN -->
+    </sql>
+
     <resultMap id="OopsMap" type="com.devoops.oopslog.oops.query.dto.OopsQueryDTO">
         <id property="oopsId" column="ID"/>
         <result property="oopsIsPrivate" column="IS_PRIVATE"/>
@@ -47,7 +59,7 @@
                 AND B.NAME LIKE CONCAT('%', #{name}, '%')
             </if>
             <!--글을 불러올때 퍼블릭 글만 가져오고, 혹여나 내가 비공개로 한 글도 가져와야함, 내 글은 내가 볼수 있어야함-->
-            AND (A.IS_PRIVATE = 'N'  OR  A.USER_ID = #{loginUserId})
+            <include refid="visibleRecord"/>
         </where>
         ORDER BY  A.CREATE_DATE DESC
         LIMIT #{limit} OFFSET #{offset}
@@ -68,7 +80,7 @@
             AND B.NAME LIKE CONCAT('%', #{name}, '%')
             </if>
             
-            AND (A.IS_PRIVATE = 'N'  OR  A.USER_ID = #{loginUserId})
+            <include refid="visibleRecord"/>
         </where>
     </select>
 
@@ -109,7 +121,7 @@
         FROM oops_record A
                  JOIN member B ON A.USER_ID = B.ID
         WHERE A.ID = #{oopsId}
-          AND (A.IS_PRIVATE = 'N' OR A.USER_ID = #{loginUserId})
+          <include refid="visibleRecord"/>
     </select>
     <select id="selectOopsRecordByMemId" resultType="com.devoops.oopslog.oops.query.dto.OopsMemById">
         SELECT
@@ -119,6 +131,6 @@
         FROM oops_record A
                  JOIN member B ON A.user_id = B.id
         WHERE B.id = #{id}
-          AND (A.IS_PRIVATE = 'N' OR A.USER_ID = #{loginUserId})
+          <include refid="visibleRecord"/>
     </select>
 </mapper>
