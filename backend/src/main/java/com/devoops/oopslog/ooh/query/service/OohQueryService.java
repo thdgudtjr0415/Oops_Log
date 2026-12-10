@@ -17,18 +17,18 @@ public class OohQueryService {
 
 
     // 공지사항 전체 조회 및 조건 조회
-    public List<OohQueryDTO> selectOohList(String title, String content, String name, int page, int size) {
+    public List<OohQueryDTO> selectOohList(String title, String content, String name, int page, int size, Long loginUserId) {
         if (page < 1) page = 1;
         if (size < 1) size = 10;
 
         int limit  = size;
         int offset = (page - 1) * size;
 
-        return oohQueryMapper.selectOohList(title, content, name, limit, offset);
+        return oohQueryMapper.selectOohList(title, content, name, limit, offset, loginUserId);
     }
 
-    public int selectOohCount(String title, String name, String content) {
-        return oohQueryMapper.selectOohCount(title, name, content);
+    public int selectOohCount(String title, String name, String content, Long loginUserId) {
+        return oohQueryMapper.selectOohCount(title, name, content, loginUserId);
     }
 
 

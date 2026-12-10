@@ -16,18 +16,18 @@ public class OopsQueryService {
     private final OopsQueryMapper oopsQueryMapper;
 
 
-    public List<OopsQueryDTO> selectOopsList(String title, String content, String name, int page, int size) {
+    public List<OopsQueryDTO> selectOopsList(String title, String content, String name, int page, int size, Long loginUserId) {
         if (page < 1) page = 1;
         if (size < 1) size = 10;
 
         int limit  = size;
         int offset = (page - 1) * size;
 
-        return oopsQueryMapper.selectOopsList(title, content, name, limit, offset);
+        return oopsQueryMapper.selectOopsList(title, content, name, limit, offset, loginUserId);
     }
 
-    public int selectOopsCount(String title, String name, String content) {
-        return oopsQueryMapper.selectOopsCount(title, name, content);
+    public int selectOopsCount(String title, String name, String content, Long loginUserId) {
+        return oopsQueryMapper.selectOopsCount(title, name, content, loginUserId);
     }
 
     public OopsQuerySelectDTO selectOopsById(Long oopsId) {

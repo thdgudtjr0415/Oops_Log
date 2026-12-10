@@ -16,12 +16,15 @@ public interface OohQueryMapper {
             @Param("content") String content,
             @Param("name") String name,
             @Param("limit") int limit,
-            @Param("offset") int offset);
+            @Param("offset") int offset,
+            @Param("loginUserId") Long loginUserId
+    );
 
     int selectOohCount(
         @Param("title") String title,
         @Param("name") String name,
-        @Param("content") String content
+        @Param("content") String content,
+        @Param("loginUserId") Long loginUserId
     );
 
     // oohId로 태그 id 목록 조회

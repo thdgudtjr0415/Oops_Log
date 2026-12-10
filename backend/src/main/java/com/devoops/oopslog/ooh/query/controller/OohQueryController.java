@@ -1,11 +1,13 @@
 package com.devoops.oopslog.ooh.query.controller;
 
+import com.devoops.oopslog.member.command.dto.UserImpl;
 import com.devoops.oopslog.ooh.query.dto.*;
 import com.devoops.oopslog.ooh.query.service.OohDetailService;
 import com.devoops.oopslog.ooh.query.service.OohQueryService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,13 +31,15 @@ public class OohQueryController {
             @RequestParam(required = false) String content,
             @RequestParam(required = false) String name,
             @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @RequestParam(defaultValue = "10") int size,
+            @AuthenticationPrincipal UserImpl user) {
+        Long loginUserId = (user != null) ? user.getId() : null;
 
         // Service 호출 → MyBatis 쿼리 실행 → DTO 리스트 반환
-        List<OohQueryDTO> OohList = oohQueryService.selectOohList(title, content, name, page, size);
+        List<OohQueryDTO> OohList = oohQueryService.selectOohList(title, content, name, page, size, loginUserId);
 
         // 전체 개수 조회 (페이지네이션 계산용)
-        int totalCount = oohQueryService.selectOohCount(title, name, content);
+        int totalCount = oohQueryService.selectOohCount(title, name, content, loginUserId);
 
         // 다음 페이지 존재 여부 계산
         boolean hasNextPage = (page * size) < totalCount;

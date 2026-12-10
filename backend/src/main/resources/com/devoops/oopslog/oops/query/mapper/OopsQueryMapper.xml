@@ -37,15 +37,17 @@
         FROM oops_record A
         JOIN member B ON A.user_id = B.ID
         <where>
-            <if test="title != null and title != ''">
+            <if test="title != null and title != ''">  <!--제목 검색-->
                 AND A.TITLE LIKE CONCAT('%', #{title}, '%')
             </if>
-            <if test="content != null and content != ''">
+            <if test="content != null and content != ''"> <!--내용 검색-->
                 AND A.CONTENT LIKE CONCAT('%', #{content}, '%')
             </if>
-            <if test="name != null and name != ''">
+            <if test="name != null and name != ''"> <!--작성자 검색-->
                 AND B.NAME LIKE CONCAT('%', #{name}, '%')
             </if>
+            <!--글을 불러올때 퍼블릭 글만 가져오고, 혹여나 내가 비공개로 한 글도 가져와야함, 내 글은 내가 볼수 있어야함-->
+            AND (A.IS_PRIVATE = 'N'  OR  A.USER_ID = #{loginUserId})
         </where>
         ORDER BY  A.CREATE_DATE DESC
         LIMIT #{limit} OFFSET #{offset}
@@ -65,6 +67,8 @@
             <if test="name != null and name != ''">
             AND B.NAME LIKE CONCAT('%', #{name}, '%')
             </if>
+            
+            AND (A.IS_PRIVATE = 'N'  OR  A.USER_ID = #{loginUserId})
         </where>
     </select>
 

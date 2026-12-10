@@ -16,12 +16,15 @@ public interface OopsQueryMapper {
             @Param("content") String content,
             @Param("name") String name,
             @Param("limit") int limit,
-            @Param("offset") int offset);
+            @Param("offset") int offset,
+            @Param("loginUserId") Long loginUserId
+    );
 
     int selectOopsCount(
         @Param("title") String title,
         @Param("name") String name,
-        @Param("content") String content
+        @Param("content") String content,
+        @Param("loginUserId") Long loginUserId
     );
 
     //  oopsId로 태그 id 목록 조회
