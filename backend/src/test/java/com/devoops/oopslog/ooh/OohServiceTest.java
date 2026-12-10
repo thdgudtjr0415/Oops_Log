@@ -6,6 +6,7 @@ import com.devoops.oopslog.ooh.query.dto.OohQueryDTO;
 import com.devoops.oopslog.ooh.query.service.OohQueryService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,7 @@ public class OohServiceTest {
     private OohQueryService oohQueryService;
     private OohCommandService oohCommandService;
 
+    @Autowired
     public OohServiceTest(OohQueryService oohQueryService, OohCommandService oohCommandService) {
         this.oohQueryService = oohQueryService;
         this.oohCommandService = oohCommandService;
@@ -30,7 +32,7 @@ public class OohServiceTest {
     @Test
     void OohReadServiceTest() {
         List<OohQueryDTO> oohRecordList =
-                oohQueryService.selectOohList("제목", "내용", "이름", 1, 10);
+                oohQueryService.selectOohList("제목", "내용", "이름", 1, 10, 1L);
         oohRecordList.forEach(System.out::println);
     }
 

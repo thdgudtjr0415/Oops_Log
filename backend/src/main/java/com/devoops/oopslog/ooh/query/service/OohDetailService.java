@@ -10,8 +10,8 @@ import org.springframework.stereotype.Service;
 public class OohDetailService {
     private final OohDetailMapper mapper;
 
-    public OohDetailDTO getDetail(Long oohId, int commentLimit /*, Long meId*/) {
-        OohDetailDTO base = mapper.selectOohBaseById(oohId);
+    public OohDetailDTO getDetail(Long oohId, int commentLimit, Long loginUserId) {
+        OohDetailDTO base = mapper.selectOohBaseById(oohId, loginUserId);
         if (base == null) return null;
 
         base.setTags(mapper.selectTagNamesByOohId(oohId));

@@ -31,7 +31,7 @@
 <script setup>
 import { ref, onMounted } from "vue"
 import { useRouter } from "vue-router"
-import axios from "axios"
+import api from "../api/axios"
 import OohGrassCalendar from "@/components/record/OohGrassCalendar.vue"
 import RecordCard from "@/components/record/RecordCard.vue"
 import { useUserStore } from "@/stores/useUserInfo"
@@ -52,7 +52,7 @@ onMounted(async () => {
       return
     }
 
-    const res = await axios.get(`/api/ooh/${userId}/mypage`)
+    const res = await api.get(`/ooh/${userId}/mypage`)
     if (Array.isArray(res.data)) {
       // RecordCard에 맞게 key 매핑
       list.value = res.data.map(it => ({

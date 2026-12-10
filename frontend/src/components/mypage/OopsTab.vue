@@ -33,7 +33,7 @@
 <script setup>
 import { ref, onMounted } from "vue"
 import { useRouter } from "vue-router"
-import axios from "axios"
+import api from "../api/axios"
 import OopsGrassCalendar from "@/components/record/OopsGrassCalendar.vue"
 import RecordCard from "@/components/record/RecordCard.vue"
 import { useUserStore } from "@/stores/useUserInfo"
@@ -55,7 +55,7 @@ onMounted(async () => {
     }
 
     // ✅ API 호출
-    const res = await axios.get(`/api/oops/${userId}/mypage`)
+    const res = await api.get(`/oops/${userId}/mypage`)
     if (Array.isArray(res.data)) {
       // ✅ RecordCard 표준 구조에 맞게 매핑
       list.value = res.data.map(it => ({

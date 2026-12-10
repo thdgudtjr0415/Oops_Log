@@ -11,7 +11,8 @@ import java.util.List;
 public interface OohDetailMapper {
 
     // 부모(본문 + 작성자)
-    OohDetailDTO selectOohBaseById(@Param("oohId") Long oohId);
+    OohDetailDTO selectOohBaseById(@Param("oohId") Long oohId,
+                                  @Param("loginUserId") Long loginUserId);
 
     // 서브조회들
     List<String> selectTagNamesByOohId(@Param("oohId") Long oohId);

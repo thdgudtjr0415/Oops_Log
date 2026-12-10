@@ -11,7 +11,8 @@ import java.util.List;
 public interface OopsDetailMapper {
 
     // 부모(본문 + 작성자)
-    OopsDetailDTO selectOopsBaseById(@Param("oopsId") Long oopsId);
+    OopsDetailDTO selectOopsBaseById(@Param("oopsId") Long oopsId,
+                                  @Param("loginUserId") Long loginUserId);
 
     // 서브조회들
     List<String> selectTagNamesByOopsId(@Param("oopsId") Long oopsId);
