@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 @SpringBootTest
 @Transactional
 @Rollback
@@ -30,11 +32,27 @@ public class OopsServiceTest {
         this.oopsCommandService = oopsCommandService;
     }
 
-    @DisplayName("Oops기록 목록 조회 테스트")
+    @DisplayName("로그인하지 않으면 비공개 글은 목록에 나오지 않는다")
     @Test
-    void OopsReadServiceTest() {
-        List<OopsQueryDTO> oopsRecordList = oopsQueryService.selectOopsList("제목", "내용", "이름", 1, 10);
-        oopsRecordList.forEach(System.out::println);
+    void anonymousSeesOnlyPublicRecords() {
+        List<OopsQueryDTO> list = oopsQueryService.selectOopsList(null, null, null, 1, 100, null);
+
+        assertThat(list).isNotEmpty();
+        assertThat(list).allMatch(record -> record.getOopsIsPrivate().equals("N"));
+    }
+
+    @DisplayName("로그인하면 비공개 글은 본인 것만 나온다")
+    @Test
+    void memberSeesOnlyOwnPrivateRecords() {
+        Long loginUserId = 2L; // 더미 데이터에서 비공개 글을 가진 회원
+
+        List<OopsQueryDTO> list = oopsQueryService.selectOopsList(null, null, null, 1, 100, loginUserId);
+
+        List<OopsQueryDTO> privateRecords = list.stream()
+                .filter(record -> record.getOopsIsPrivate().equals("Y"))
+                .toList();
+        assertThat(privateRecords).isNotEmpty();
+        assertThat(privateRecords).allMatch(record -> record.getOopsUserId().equals(loginUserId));
     }
 
     @DisplayName("Oops기록 작성 테스트")
@@ -43,7 +61,7 @@ public class OopsServiceTest {
         OopsCommandCreateDTO oopsInsertRecord =
                 new OopsCommandCreateDTO(
                         null, // oopsId
-                        48L, // oopsUserId
+                        2L, // oopsUserId (더미 데이터에 있는 회원)
                         "N", // oopsIsPrivate
                         "title", // oopsTitle
                         "comment", // oopsContent
